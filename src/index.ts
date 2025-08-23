@@ -145,7 +145,7 @@ function createApp(): express.Application {
   // Basic middleware setup
 
   // API routes
-  app.use('/api', apiRoutes);
+  app.use('/', apiRoutes);
 
   // Health check endpoint
   app.get('/health', (req: express.Request, res: express.Response) => {
