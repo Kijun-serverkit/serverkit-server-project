@@ -90,41 +90,40 @@ async function initializeServices(): Promise<void> {
 
 // Configure Morgan logging
 function configureMorgan(app: express.Application): void {
-  if (process.env.NODE_ENV !== 'production') {
-    // Development mode with detailed logging
-    morgan.token('body', (req: express.Request) => {
-      if (
-        req.method === 'POST' ||
-        req.method === 'PUT' ||
-        req.method === 'PATCH'
-      ) {
-        return JSON.stringify(req.body);
-      }
-      return '-';
-    });
+  // if (process.env.NODE_ENV !== 'production') {
+  // Development mode with detailed logging
+  morgan.token('body', (req: express.Request) => {
+    if (
+      req.method === 'POST' ||
+      req.method === 'PUT' ||
+      req.method === 'PATCH'
+    ) {
+      return JSON.stringify(req.body);
+    }
+    return '-';
+  });
 
-    morgan.token('query', (req: express.Request) => {
-      return Object.keys(req.query).length > 0
-        ? JSON.stringify(req.query)
-        : '-';
-    });
+  morgan.token('query', (req: express.Request) => {
+    return Object.keys(req.query).length > 0 ? JSON.stringify(req.query) : '-';
+  });
 
-    const devFormat =
-      ':method :url HTTP/:http-version :status :response-time ms - Query: :query - Body: :body';
+  const devFormat =
+    ':method :url HTTP/:http-version :status :response-time ms - Query: :query - Body: :body';
 
-    app.use(
-      morgan(devFormat, {
-        skip: (req: express.Request) => {
-          return req.path.includes('/file/');
-        },
-      })
-    );
+  app.use(
+    morgan(devFormat, {
+      skip: (req: express.Request) => {
+        return req.path.includes('/file/');
+      },
+    })
+  );
 
-    console.log('🔍 HTTP Request logging enabled (development mode)');
-  } else {
-    // Production mode with simple logging
-    app.use(morgan('combined'));
-  }
+  console.log('🔍 HTTP Request logging enabled (development mode)');
+  // }
+  //  else {
+  //   // Production mode with simple logging
+  //   app.use(morgan('combined'));
+  // }
 }
 
 // Create and configure Express app
